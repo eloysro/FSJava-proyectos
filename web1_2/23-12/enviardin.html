@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet Digital | Enviar dinero::</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" 
+        rel="stylesheet">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            background-color: #121212;
+        }
+
+        .send-card {
+            background: linear-gradient(135deg, #d5d6e0, #5a5b68);
+            border-radius: 1.2rem;
+        }
+
+        .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .keypad button {
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            color: white;
+            font-size: 1.2rem;
+            padding: 1.2rem;
+            border-radius: 0.8rem;
+            transition: all 0.15s ease;
+        }
+
+        .keypad button:hover {
+            background-color: #232323;
+            transform: scale(1.05);
+        }
+
+        .keypad button:active {
+            transform: scale(0.95);
+        }
+
+        .confirm-btn {
+            background-color: #7f3ff2;
+            border: none;
+            border-radius: 0.9rem;
+            padding: 0.9rem;
+            font-weight: 600;
+        }
+
+        .fade-in {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="text-white">
+
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand text-light fw-bold" href="index.html">
+                <i class="bi bi-wallet2 me-2"></i>My Wallet
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" 
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="depositar.html">Depositar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Enviar Dinero</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="transactions.html">Transacciones</a>
+                    </li>
+                </ul>
+                            <div class="d-grid gap-2 d-md-block">
+                    <a href="login.html" class="btn btn-outline-light">
+                        <i class="bi bi-person-circle me-1"></i> Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div id="success-banner" class="alert alert-success position-fixed top-0 start-0 w-100 text-center" style="display: none; z-index: 1000; font-weight: bold;">
+</div>
+
+<main class="container my-4">
+
+    <!-- Contacto -->
+    <div class="card send-card p-3 mb-4 fade-in">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-person-circle fs-1 me-3"></i>
+            <div>
+                <strong>Contacto seleccionado</strong>
+                <div class="opacity-75 small">Cuenta destino simulada</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monto -->
+    <div class="text-center mb-4 fade-in">
+        <div class="opacity-75">Monto a enviar</div>
+        <div class="amount">$ <input id="amount" type="number" value="0" class="bg-transparent border-0 text-white text-center" style="font-size: 2.5rem; font-weight: 700; width: auto;" /></div>
+    </div>
+
+    <!-- Keypad -->
+    <div class="keypad fade-in" style="max-width: 320px; margin: 0 auto;">
+        <div class="row g-3 justify-content-center mb-3">
+            <div class="col-4">
+                <button class="w-100" onclick="addNumber(1)">1</button>
+            </div>
+            <div class="col-4">
+                <button class="w-100" onclick="addNumber(2)">2</button>
+            </div>
+            <div class="col-4">
+                <button class="w-100" onclick="addNumber(3)">3</button>
+            </div>
+        </div>
+        <div class="row g-3 justify-content-center mb-3">
+            <div class="col-4">
+                <button class="w-100" onclick="addNumber(4)">4</button>
+            </div>
+            <div class="col-4">
+                <button class="w-100" onclick="addNumber(5)">5</button>
+            </div>
+            <div class="col-4">
+                <button class="w-100" onclick="addNumber(6)">6</button>
+            </div>
+        </div>
+        <div class="row g-3 justify-content-center mb-3">
+            <div class="col-4">
+                <button class="w-100" onclick="addNumber(7)">7</button>
+            </div>
+            <div class="col-4">
+                <button class="w-100" onclick="addNumber(8)">8</button>
+            </div>
+            <div class="col-4">
+                <button class="w-100" onclick="addNumber(9)">9</button>
+            </div>
+        </div>
+        <div class="row g-3 justify-content-center">
+            <div class="col-4">
+                <button class="w-100" onclick="addNumber(0)">0</button>
+            </div>
+            <div class="col-4">
+                <button class="w-100" onclick="clearAmount()">
+                    <i class="bi bi-backspace"></i>
+                </button>
+            </div>
+            <div class="col-4">
+                <button class="w-100 confirm-btn" onclick="sendMoney()">
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let currentAmount = "";
+
+function addNumber(num) {
+    if (currentAmount.length >= 7) return;
+    currentAmount += num;
+    updateAmount();
+}
+
+function clearAmount() {
+    currentAmount = currentAmount.slice(0, -1);
+    updateAmount();
+}
+
+function updateAmount() {
+    $("#amount").val(currentAmount || 0);
+}
+
+function sendMoney() {
+    if (currentAmount === "" || currentAmount === "0") return;
+    const now = new Date();
+    const date = now.toLocaleDateString('es-ES'); // Spanish format
+    const time = now.toLocaleTimeString('es-ES');
+    $("#success-banner").html(`¡Transferencia completada! Fecha: ${date} Hora: ${time} Destinatario: Cuenta destino simulada`);
+    $("#success-banner").slideDown(500);
+    localStorage.setItem('transferAmount', currentAmount);
+    localStorage.setItem('transferDate', date);
+    localStorage.setItem('transferTime', time);
+    // Add to transactions
+    let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+    transactions.push({
+        type: 'Transferencia Enviada',
+        amount: parseFloat(currentAmount),
+        date: date,
+        time: time,
+        positive: false
+    });
+    localStorage.setItem('transactions', JSON.stringify(transactions));
+    setTimeout(() => {
+        window.location.href = "receipt.html";
+    }, 4000);}
+
+$(document).ready(function () {
+    $(".fade-in").each(function (i) {
+        $(this)
+            .delay(150 * i)
+            .fadeIn(250)
+            .animate({ marginTop: "0px" }, { duration: 250, queue: false });
+    });
+
+    // Sync input changes with currentAmount
+    $("#amount").on("input", function() {
+        currentAmount = $(this).val();
+    });
+});
+</script>
+
+</body>
+</html>

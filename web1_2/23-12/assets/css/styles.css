@@ -1,0 +1,61 @@
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Obsidiana es el tono que quiero */
+body {
+    background-color: #1a1a1a !important; /* !important visto en clases */
+    color: #f8f9fa; 
+}
+.card-header {
+    background-color: #2b2b2b !important;
+    border-color: #343a40 !important; /* Borde sutil */
+}
+
+.bg-secondary {
+    background-color: #343a40 !important; 
+}
+
+/* Tabla oscura y consistente */
+.table-dark {
+    --bs-table-bg: #212529;
+    --bs-table-striped-bg: #2c3034; /* Raya ligeramente más clara */
+}
+
+
+
+
+
+/* ------------------------------------ */
+/*            PARA EL LOGIN             */
+/* ------------------------------------ */
+.form-control-dark {
+    color: #fff !important; 
+    background-color: #2b2b2b !important; 
+    border: 1px solid #495057 !important; 
+    transition: all 0.2s ease-in-out; 
+}
+
+.form-control-dark:focus {
+    background-color: #2b2b2b !important;
+    border-color: #0741ff !important; 
+    box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25) !important; 
+}
+
+.input-group-text {
+    background-color: #2b2b2b !important;
+    border-color: #495057 !important;
+}
+/* ------------------------------------ */
+/* 5. Media Queries (Heredado y Simplificado) */
+/* ------------------------------------ */
+
+/* Bootstrap maneja la responsividad de Navbar y Grillas.
+   Estas media queries se mantienen si necesitas ajustes finos no cubiertos por Bootstrap. */
+
+/* Ejemplo: Mantiene el padding definido anteriormente para pantallas grandes si fuera necesario */
+@media (min-width: 1025px){
+    body{
+        padding: 0px; /* Ya no es necesario con el container-fluid de Bootstrap */
+    }
+}
